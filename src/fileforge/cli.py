@@ -226,7 +226,9 @@ def scan(
                 if record.embedding is None:
                     snippet = extract_snippet(record.path, max_chars=500)
                     if snippet:
-                        embedding = generate_embedding(snippet)
+                        embedding = generate_embedding(
+                            snippet, model=cfg.ai.embedding_model
+                        )
                         if embedding and record.id is not None:
                             db.update_embedding(record.id, embedding)
                             hashed_records[i] = record.model_copy(
