@@ -82,8 +82,8 @@ def classify_file(
             temperature=0.1,
         )
         return parse_category(response.choices[0].message.content or "")
-    except (openai.APIConnectionError, openai.APIError, ConnectionError, TimeoutError):
+    except (openai.APIConnectionError, openai.APIError, ConnectionError, TimeoutError) as e:
         _log.warning(
-            "llama-server unavailable for %s; falling back to Uncategorized", path.name
+            "Ollama failed for %s; falling back to Uncategorized: %s", path.name, e
         )
         return "Uncategorized"
